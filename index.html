@@ -184,6 +184,16 @@ tr:last-child td{border-bottom:none}
     </select>
   </div>
   <div class="filter-group">
+    <label>Trimestre</label>
+    <select id="f-tri" onchange="applyFilters()">
+      <option value="">Todos</option>
+      <option value="1">1º Tri (Jan–Mar)</option>
+      <option value="2">2º Tri (Abr–Jun)</option>
+      <option value="3">3º Tri (Jul–Set)</option>
+      <option value="4">4º Tri (Out–Dez)</option>
+    </select>
+  </div>
+  <div class="filter-group">
     <label>Mês</label>
     <select id="f-mes" onchange="applyFilters()">
       <option value="">Todos</option>
@@ -503,6 +513,10 @@ tr:last-child td{border-bottom:none}
         </select>
       </div>
       <div style="display:flex;flex-direction:column;gap:3px">
+        <label style="font-size:.75rem;color:var(--gray);font-weight:600">Trimestre <span style="font-weight:400">(Recebimento)</span></label>
+        <select id="nf-f-tri" onchange="renderStatusNF()" style="border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:.8rem;color:#1e293b;background:#fff;cursor:pointer"><option value="">Todos</option><option value="1">1º Tri (Jan–Mar)</option><option value="2">2º Tri (Abr–Jun)</option><option value="3">3º Tri (Jul–Set)</option><option value="4">4º Tri (Out–Dez)</option></select>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px">
         <label style="font-size:.75rem;color:var(--gray);font-weight:600">Mês <span style="font-weight:400">(Recebimento)</span></label>
         <select id="nf-f-mes" onchange="renderStatusNF()" style="border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:.8rem;color:#1e293b;background:#fff;cursor:pointer"><option value="">Todos</option></select>
       </div>
@@ -551,6 +565,10 @@ tr:last-child td{border-bottom:none}
         </select>
       </div>
       <div style="display:flex;flex-direction:column;gap:3px">
+        <label style="font-size:.75rem;color:var(--gray);font-weight:600">Trimestre <span style="font-weight:400">(Recebimento)</span></label>
+        <select id="pn-f-tri" onchange="renderPosicaoNF()" style="border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:.8rem;color:#1e293b;background:#fff;cursor:pointer"><option value="">Todos</option><option value="1">1º Tri (Jan–Mar)</option><option value="2">2º Tri (Abr–Jun)</option><option value="3">3º Tri (Jul–Set)</option><option value="4">4º Tri (Out–Dez)</option></select>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px">
         <label style="font-size:.75rem;color:var(--gray);font-weight:600">Mês <span style="font-weight:400">(Recebimento)</span></label>
         <select id="pn-f-mes" onchange="renderPosicaoNF()" style="border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:.8rem;color:#1e293b;background:#fff;cursor:pointer"><option value="">Todos</option></select>
       </div>
@@ -575,11 +593,17 @@ tr:last-child td{border-bottom:none}
 <div id="tab-expectativa" class="content">
   <div class="table-card" style="padding:16px 20px 16px">
     <h3 style="margin-bottom:14px">Expectativa de Volumetria e Faturamento — Jan–Dez/2026</h3>
-    <div style="display:flex;gap:8px;margin-bottom:18px;align-items:center">
+    <div style="display:flex;gap:8px;margin-bottom:18px;align-items:center;flex-wrap:wrap">
       <span style="font-size:.78rem;color:#64748b;font-weight:600;margin-right:4px">Exibir:</span>
       <button class="exp-btn active" id="exp-btn-total" onclick="setExpCliente('total')">Total</button>
       <button class="exp-btn" id="exp-btn-ansell" onclick="setExpCliente('ansell')">Ansell</button>
       <button class="exp-btn" id="exp-btn-hercules" onclick="setExpCliente('hercules')">Hercules</button>
+      <span style="font-size:.78rem;color:#64748b;font-weight:600;margin:0 4px 0 18px">Período:</span>
+      <button class="exp-btn active" id="exp-tri-0" onclick="setExpTri('')">Ano todo</button>
+      <button class="exp-btn" id="exp-tri-1" onclick="setExpTri('1')">1º Tri</button>
+      <button class="exp-btn" id="exp-tri-2" onclick="setExpTri('2')">2º Tri</button>
+      <button class="exp-btn" id="exp-tri-3" onclick="setExpTri('3')">3º Tri</button>
+      <button class="exp-btn" id="exp-tri-4" onclick="setExpTri('4')">4º Tri</button>
     </div>
     <div id="exp-table-container"></div>
   </div>
@@ -945,6 +969,7 @@ const EXPECT_DATA = {
   ]
 };
 let _expCliente = 'total'; // 'total' | 'ansell' | 'hercules'
+let _expTri = '';          // '' (ano todo) | '1' | '2' | '3' | '4'
 
 let allRows = RAW.rows;
 let filteredRows = [...allRows];
@@ -1017,12 +1042,37 @@ function init() {
   }
 }
 
+// Trimestre ('1'..'4') de um mes no formato 'AAAA-MM' ('' se nao der pra saber)
+function _triDoMes(m) {
+  const mm = parseInt(String(m || '').slice(5, 7), 10);
+  return mm >= 1 && mm <= 12 ? String(Math.ceil(mm / 3)) : '';
+}
+
+// Popula o select de Mes das telas Confirmacao de Coleta / Posicao NF, mostrando so os meses
+// do trimestre escolhido. So reconstroi quando o trimestre muda (mantem o mes selecionado se ainda valer).
+function _popularMesNF(fMes, tri, mesesFn) {
+  if (fMes.options.length > 1 && fMes.dataset.tri === tri) return;
+  const NOMES = {'01':'Jan','02':'Fev','03':'Mar','04':'Abr','05':'Mai','06':'Jun','07':'Jul','08':'Ago','09':'Set','10':'Out','11':'Nov','12':'Dez'};
+  const atual = fMes.value;
+  fMes.innerHTML = '<option value="">Todos</option>';
+  mesesFn().filter(m => !tri || _triDoMes(m) === tri).forEach(m => {
+    const o = document.createElement('option');
+    o.value = m;
+    const [y, mm] = m.split('-');
+    o.text = (NOMES[mm] || mm) + '/' + y;
+    if (m === atual) o.selected = true;
+    fMes.add(o);
+  });
+  fMes.dataset.tri = tri;
+}
+
 function applyFilters() {
   const cliente = document.getElementById('f-cliente').value;
   const regiao  = document.getElementById('f-regiao').value;
   const tipo    = document.getElementById('f-tipo').value;
   const uf      = document.getElementById('f-uf').value;
   const ano     = document.getElementById('f-ano').value;
+  const tri     = document.getElementById('f-tri').value;
   const mes     = document.getElementById('f-mes').value;
   const cotacao = document.getElementById('f-cotacao').value;
 
@@ -1032,7 +1082,8 @@ function applyFilters() {
   fMes.innerHTML = '<option value="">Todos</option>';
   const MES_NOMES_MAP = {'01':'Jan','02':'Fev','03':'Mar','04':'Abr','05':'Mai','06':'Jun','07':'Jul','08':'Ago','09':'Set','10':'Out','11':'Nov','12':'Dez'};
   const mesesDisp = MESES_TODOS
-    .filter(m => !ano || m.startsWith(ano + '-'));
+    .filter(m => !ano || m.startsWith(ano + '-'))
+    .filter(m => !tri || _triDoMes(m) === tri);
   mesesDisp.forEach(m => {
     const o = document.createElement('option');
     o.value = m;
@@ -1066,6 +1117,7 @@ function applyFilters() {
   filteredRows = allRows.filter(r => {
     if (!passaFiltrosComuns(r)) return false;
     if (ano     && !r.MES.startsWith(ano + '-')) return false;
+    if (tri     && _triDoMes(r.MES) !== tri) return false;
     if (mesFinal && r['MES'] !== mesFinal) return false;
     return true;
   });
@@ -1076,6 +1128,7 @@ function applyFilters() {
   filteredRowsPerf = allRows.filter(r => {
     if (!passaFiltrosComuns(r)) return false;
     if (ano     && !r.MES_PREV.startsWith(ano + '-')) return false;
+    if (tri     && _triDoMes(r.MES_PREV) !== tri) return false;
     if (mesFinal && r['MES_PREV'] !== mesFinal) return false;
     return true;
   });
@@ -1089,6 +1142,7 @@ function resetFilters() {
   document.getElementById('f-tipo').value = '';
   document.getElementById('f-uf').value = '';
   document.getElementById('f-ano').value = '';
+  document.getElementById('f-tri').value = '';
   document.getElementById('f-mes').value = '';
   document.getElementById('f-cotacao').value = '';
   applyFilters();
@@ -2341,17 +2395,8 @@ function renderStatusNF() {
     clientes.forEach(c => { const o = document.createElement('option'); o.value = c; o.text = c; fCliente.add(o); });
   }
   const fMes = document.getElementById('nf-f-mes');
-  if (fMes.options.length <= 1) {
-    const MES_ABREV_NF = {'01':'Jan','02':'Fev','03':'Mar','04':'Abr','05':'Mai','06':'Jun','07':'Jul','08':'Ago','09':'Set','10':'Out','11':'Nov','12':'Dez'};
-    const meses = [...new Set(NF_STATUS.map(r=>(r.data_recebimento||'').slice(0,7)).filter(Boolean))].sort();
-    meses.forEach(m => {
-      const o = document.createElement('option');
-      o.value = m;
-      const [y,mm] = m.split('-');
-      o.text = (MES_ABREV_NF[mm]||mm)+'/'+y;
-      fMes.add(o);
-    });
-  }
+  const tri = document.getElementById('nf-f-tri').value;
+  _popularMesNF(fMes, tri, () => [...new Set(NF_STATUS.map(r=>(r.data_recebimento||'').slice(0,7)).filter(Boolean))].sort());
   const cliente = fCliente.value;
   const status = document.getElementById('nf-f-status').value;
   const mes = fMes.value;
@@ -2359,6 +2404,7 @@ function renderStatusNF() {
 
   const base = NF_STATUS.filter(r =>
     (!cliente || r.cliente === cliente) &&
+    (!tri || _triDoMes((r.data_recebimento||'').slice(0,7)) === tri) &&
     (!mes || (r.data_recebimento||'').startsWith(mes))
   );
 
@@ -2515,17 +2561,8 @@ function renderPosicaoNF() {
     clientes.forEach(c => { const o = document.createElement('option'); o.value = c; o.text = c; fCliente.add(o); });
   }
   const fMes = document.getElementById('pn-f-mes');
-  if (fMes.options.length <= 1) {
-    const MES_ABREV_NF = {'01':'Jan','02':'Fev','03':'Mar','04':'Abr','05':'Mai','06':'Jun','07':'Jul','08':'Ago','09':'Set','10':'Out','11':'Nov','12':'Dez'};
-    const meses = [...new Set(todas.map(r=>(r.data_recebimento||'').slice(0,7)).filter(Boolean))].sort();
-    meses.forEach(m => {
-      const o = document.createElement('option');
-      o.value = m;
-      const [y,mm] = m.split('-');
-      o.text = (MES_ABREV_NF[mm]||mm)+'/'+y;
-      fMes.add(o);
-    });
-  }
+  const tri = document.getElementById('pn-f-tri').value;
+  _popularMesNF(fMes, tri, () => [...new Set(todas.map(r=>(r.data_recebimento||'').slice(0,7)).filter(Boolean))].sort());
   const cliente = fCliente.value;
   const status = document.getElementById('pn-f-status').value;
   const mes = fMes.value;
@@ -2534,6 +2571,7 @@ function renderPosicaoNF() {
 
   let filtradas = todas.filter(r =>
     (!cliente || r.cliente === cliente) &&
+    (!tri || _triDoMes((r.data_recebimento||'').slice(0,7)) === tri) &&
     (!mes || (r.data_recebimento||'').startsWith(mes)) &&
     (!status || r.coletada === status)
   );
@@ -2621,6 +2659,15 @@ function setExpCliente(cli) {
   renderExpectativa();
 }
 
+function setExpTri(tri) {
+  _expTri = tri;
+  ['0','1','2','3','4'].forEach(k => {
+    const btn = document.getElementById('exp-tri-'+k);
+    if (btn) btn.classList.toggle('active', k === (tri || '0'));
+  });
+  renderExpectativa();
+}
+
 function renderExpectativa() {
   const MESES = ['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
   const LABELS = ['Jan/2026','Fev/2026','Mar/2026','Abr/2026','Mai/2026','Jun/2026','Jul/2026','Ago/2026','Set/2026','Out/2026','Nov/2026','Dez/2026'];
@@ -2658,7 +2705,7 @@ function renderExpectativa() {
   }
 
   const forecast = getForecast(_expCliente);
-  const rows = forecast.map(f => {
+  const rows = forecast.filter(f => !_expTri || _triDoMes(f.mes) === _expTri).map(f => {
     const real = getRealized(_expCliente, f.mes);
     return { ...f, ...real };
   });
@@ -2723,7 +2770,7 @@ function renderExpectativa() {
   charts['exp-vol'] = new Chart(document.getElementById('ch-exp-vol'), {
     type:'bar',
     data:{
-      labels: LABELS,
+      labels: rows.map(r => r.label),
       datasets:[
         {label:'Previsto',data:volPrevData,backgroundColor:'rgba(37,99,168,0.75)',borderRadius:5},
         {label:'Realizado',data:volRealData,backgroundColor:'rgba(22,163,74,0.75)',borderRadius:5},
@@ -2736,7 +2783,7 @@ function renderExpectativa() {
   charts['exp-fat'] = new Chart(document.getElementById('ch-exp-fat'), {
     type:'bar',
     data:{
-      labels: LABELS,
+      labels: rows.map(r => r.label),
       datasets:[
         {label:'Previsto (R$ mil)',data:fatPrevData,backgroundColor:'rgba(124,58,237,0.75)',borderRadius:5},
         {label:'Realizado (R$ mil)',data:fatRealData,backgroundColor:'rgba(234,88,12,0.75)',borderRadius:5},
