@@ -117,6 +117,15 @@ tr:last-child td{border-bottom:none}
       <div class="tab" data-tab="resumo-dest" onclick="showTab('resumo-dest')">Resumo Destinatário</div>
       <div class="tab" data-tab="barra-perf" onclick="showTab('barra-perf')">Barra Performance</div>
     </div></div>
+  <div class="tgrp"><div class="tab tgrp-btn" onclick="toggleMenu(this,event)">📅 Comparativo Trimestres ▾</div>
+    <div class="tmenu">
+      <div class="tab" data-tab="tri-totais" onclick="showTab('tri-totais')">Totais</div>
+      <div class="tab" data-tab="tri-totais-cx" onclick="showTab('tri-totais-cx')">Totais por CX</div>
+      <div class="tab" data-tab="tri-performance" onclick="showTab('tri-performance')">Performance</div>
+      <div class="tab" data-tab="tri-perf-dest" onclick="showTab('tri-perf-dest')">Perf. Destinatário</div>
+      <div class="tab" data-tab="tri-resumo-dest" onclick="showTab('tri-resumo-dest')">Resumo Destinatário</div>
+      <div class="tab" data-tab="tri-barra-perf" onclick="showTab('tri-barra-perf')">Barra Performance</div>
+    </div></div>
   <div class="tgrp"><div class="tab tgrp-btn" onclick="toggleMenu(this,event)">Operação ▾</div>
     <div class="tmenu">
       <div class="tab" data-tab="transito" onclick="showTab('transito')">🚚 Em Trânsito</div>
@@ -621,6 +630,13 @@ tr:last-child td{border-bottom:none}
 
 <!-- TAB: MAPA -->
 <div id="tab-cubagem" class="content"></div>
+<!-- COMPARATIVO TRIMESTRES (conteudo montado por trimestres.js) -->
+<div id="tab-tri-totais" class="content"></div>
+<div id="tab-tri-totais-cx" class="content"></div>
+<div id="tab-tri-performance" class="content"></div>
+<div id="tab-tri-perf-dest" class="content"></div>
+<div id="tab-tri-resumo-dest" class="content"></div>
+<div id="tab-tri-barra-perf" class="content"></div>
 <div id="tab-mapa" class="content">
   <div class="table-card" style="padding:16px 20px 12px">
     <h3 style="margin-bottom:10px">Dispersão de Entregas por Cidade <span class="tag-filtro">(Prev. Entrega)</span></h3>
@@ -1133,6 +1149,10 @@ function applyFilters() {
     return true;
   });
 
+  // Base do Comparativo Trimestres: mesmos filtros comuns + Ano, SEM Trimestre/Mes (compara os trimestres entre si)
+  window.triRowsFat  = allRows.filter(r => passaFiltrosComuns(r) && (!ano || r.MES.startsWith(ano + '-')));
+  window.triRowsPerf = allRows.filter(r => passaFiltrosComuns(r) && (!ano || r.MES_PREV.startsWith(ano + '-')));
+
   renderAll();
 }
 
@@ -1197,6 +1217,7 @@ function renderAll() {
   if (document.getElementById('tab-transito').classList.contains('active')) renderTransito();
   if (document.getElementById('tab-ocorrencias').classList.contains('active')) renderOcorrencias();
   if (document.getElementById('tab-antecipadas').classList.contains('active')) renderAntecipadas();
+  if (window.triAtualizar) triAtualizar();   // Comparativo Trimestres (trimestres.js)
 }
 
 // --- TAB: TOTAIS ---
@@ -3335,6 +3356,10 @@ function showTab(id) {
   conteudo.classList.add('active');
   // Hide global filters on tabs that have their own filter row (nao usam Ano/Mes/etc.)
   document.querySelector('.filters').style.display = (id === 'expectativa' || id === 'statusnf' || id === 'posicaonf' || id === 'cubagem') ? 'none' : 'flex';
+  // Comparativo Trimestres: mantem a barra, mas esconde Trimestre e Mes (a tela compara os trimestres entre si)
+  const ehTri = id.indexOf('tri-') === 0;
+  ['f-tri', 'f-mes'].forEach(f => { const el = document.getElementById(f); if (el) el.closest('.filter-group').style.display = ehTri ? 'none' : ''; });
+  if (ehTri && window.triRender) triRender(id);   // se o trimestres.js ainda nao carregou, ele mesmo renderiza ao carregar
   if (id === 'mapa') renderMapa();
   if (id === 'expectativa') renderExpectativa();
   if (id === 'transito') renderTransito();
@@ -3353,5 +3378,6 @@ function showTab(id) {
 init();
 </script>
 <script src="cubagem.js"></script>
+<script src="trimestres.js"></script>
 </body>
 </html>
