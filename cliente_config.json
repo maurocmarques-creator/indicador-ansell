@@ -1093,6 +1093,13 @@
         "data": "08/12/2026 17:23"
       }
     ],
+    "313601": [
+      {
+        "autor": "PortoEx",
+        "texto": "Tentativa de coleta efetuada, porem o cliente informa que o material não foi localizado na unidade, aguardando retorno para seguir com a nova programação.",
+        "data": "09/12/2026 14:45"
+      }
+    ],
     "313751": [
       {
         "autor": "PortoEx",
@@ -1105,6 +1112,13 @@
         "autor": "PortoEx",
         "texto": "Devolução autorizada pela Ansell, com previsão de entrega na Wilson Sons até o dia 16/12.",
         "data": "08/12/2026 17:31"
+      }
+    ],
+    "314209": [
+      {
+        "autor": "PortoEx",
+        "texto": "Aguardando retorno da Ansell até 11/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
+        "data": "09/12/2026 14:50"
       }
     ],
     "314250": [
@@ -1120,12 +1134,23 @@
         "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
         "data": "08/12/2026 17:28"
       }
+    ],
+    "315691": [
+      {
+        "autor": "PortoEx",
+        "texto": "Recusado pelo cliente em 09/12. Aguardando orientações da Ansell sobre como prosseguir com a mercadoria.",
+        "data": "09/12/2026 15:14"
+      }
     ]
   },
   "motivos_ocorrencia": {
     "269065": {
       "motivo": "Pedido Divergente",
       "definido_em": "30/09/2026 16:19"
+    },
+    "315691": {
+      "motivo": "Pedido em Duplicidade",
+      "definido_em": "09/12/2026 15:14"
     }
   },
   "id_carregamento": {
