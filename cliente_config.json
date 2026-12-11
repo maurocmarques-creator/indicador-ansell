@@ -1142,6 +1142,27 @@
         "data": "09/12/2026 15:14"
       }
     ],
+    "316266": [
+      {
+        "autor": "PortoEx",
+        "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
+        "data": "11/12/2026 16:51"
+      }
+    ],
+    "316269": [
+      {
+        "autor": "PortoEx",
+        "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
+        "data": "11/12/2026 16:51"
+      }
+    ],
+    "316281": [
+      {
+        "autor": "PortoEx",
+        "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
+        "data": "11/12/2026 16:52"
+      }
+    ],
     "316292": [
       {
         "autor": "PortoEx",
@@ -1158,6 +1179,22 @@
     "315691": {
       "motivo": "Pedido em Duplicidade",
       "definido_em": "09/12/2026 15:14"
+    },
+    "316266": {
+      "motivo": "Nota Fiscal em Desacordo-Emissão Incorreta",
+      "definido_em": "11/12/2026 16:51"
+    },
+    "316269": {
+      "motivo": "Nota Fiscal em Desacordo-Emissão Incorreta",
+      "definido_em": "11/12/2026 16:51"
+    },
+    "316281": {
+      "motivo": "Pedido Divergente",
+      "definido_em": "11/12/2026 16:52"
+    },
+    "316292": {
+      "motivo": "Pedido Divergente",
+      "definido_em": "11/12/2026 16:52"
     }
   },
   "id_carregamento": {
