@@ -131,6 +131,11 @@
         "autor": "PortoEx",
         "texto": "Pagamento da ND programado para 10/12 e 17/12.",
         "data": "08/12/2026 17:01"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Pendente o pagamento da segunda parcela, programado para 17/12.",
+        "data": "15/12/2026 13:39"
       }
     ],
     "293980": [
@@ -1070,6 +1075,11 @@
         "autor": "PortoEx",
         "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
         "data": "08/12/2026 17:26"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell dia 15/12, previsão de devolução na Wilson Sons para o dia 17/12.",
+        "data": "15/12/2026 13:41"
       }
     ],
     "313319": [
@@ -1091,6 +1101,11 @@
         "autor": "PortoEx",
         "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
         "data": "08/12/2026 17:23"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell dia 15/12, previsão de devolução na Wilson Sons para o dia 17/12.",
+        "data": "15/12/2026 13:40"
       }
     ],
     "313601": [
@@ -1119,6 +1134,11 @@
         "autor": "PortoEx",
         "texto": "Aguardando retorno da Ansell até 11/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
         "data": "09/12/2026 14:50"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell em 15/12. Em andamento, com previsão de devolução na WS até 08/01.",
+        "data": "15/12/2026 13:44"
       }
     ],
     "314250": [
@@ -1133,6 +1153,11 @@
         "autor": "PortoEx",
         "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
         "data": "08/12/2026 17:28"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell dia 15/12, previsão de devolução na Wilson Sons para o dia 17/12.",
+        "data": "15/12/2026 13:41"
       }
     ],
     "315691": [
@@ -1140,6 +1165,11 @@
         "autor": "PortoEx",
         "texto": "Recusado pelo cliente em 09/12. Aguardando orientações da Ansell sobre como prosseguir com a mercadoria.",
         "data": "09/12/2026 15:14"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell em 15/12. Em andamento, com previsão de devolução na WS até 04/01.",
+        "data": "15/12/2026 13:46"
       }
     ],
     "316266": [
@@ -1147,6 +1177,11 @@
         "autor": "PortoEx",
         "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
         "data": "11/12/2026 16:51"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell dia 15/12, previsão de devolução na Wilson Sons para o dia 17/12.",
+        "data": "15/12/2026 13:41"
       }
     ],
     "316269": [
@@ -1154,6 +1189,11 @@
         "autor": "PortoEx",
         "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
         "data": "11/12/2026 16:51"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell dia 15/12, previsão de devolução na Wilson Sons para o dia 17/12.",
+        "data": "15/12/2026 13:42"
       }
     ],
     "316281": [
@@ -1161,6 +1201,11 @@
         "autor": "PortoEx",
         "texto": "Aguardando retorno da Ansell até 15/12. Caso não haja retorno, seguiremos com o processo de devolução à Wilson Sons.",
         "data": "11/12/2026 16:52"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell dia 15/12, previsão de devolução na Wilson Sons para o dia 17/12.",
+        "data": "15/12/2026 13:42"
       }
     ],
     "316292": [
@@ -1168,6 +1213,25 @@
         "autor": "PortoEx",
         "texto": "Aguardando orientações de como devemos prosseguir",
         "data": "09/12/2026 15:28"
+      },
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell em 15/12. Em andamento, com previsão de devolução na WS até 30/12.",
+        "data": "15/12/2026 13:43"
+      }
+    ],
+    "316682": [
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell em 15/12. Em andamento, com previsão de devolução na WS até 04/01.",
+        "data": "15/12/2026 13:37"
+      }
+    ],
+    "316684": [
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell em 15/12. Em andamento, com previsão de devolução na WS até 04/01.",
+        "data": "15/12/2026 13:37"
       }
     ],
     "316939": [
@@ -1175,6 +1239,13 @@
         "autor": "PortoEx",
         "texto": "Pendente de liberação fiscal pelo cliente. Cobrado retorno em 14/12 referente a liberação da NF e a data de agendamento para entrega.",
         "data": "14/12/2026 10:20"
+      }
+    ],
+    "317511": [
+      {
+        "autor": "PortoEx",
+        "texto": "Cliente em inventário, retorna dia 28/12.",
+        "data": "15/12/2026 13:35"
       }
     ],
     "317632": [
