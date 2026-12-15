@@ -6,11 +6,13 @@ on:
 jobs:
   atualizar:
     runs-on: self-hosted
-    # Roda direto na pasta do projeto que ja existe no PC (mesma que o
-    # Agendador de Tarefas usa) -- sem clonar de novo, sem duplicar
-    # pipeline.lock/run_output.log/downloads_tmp.
+    timeout-minutes: 180
+    # Roda na pasta do projeto que ja existe no PC (mesma que o Agendador de
+    # Tarefas usa) e PASSA PELA FILA dos pipelines (C:\PortoExRotina): um de
+    # cada vez, na ordem Ansell -> Forte -> Clientes. Sem isso, o botao podia
+    # rodar junto com uma rodada agendada e o Brudam derruba a sessao do mesmo login.
+    # O acompanhamento fica em C:\PortoExRotina\fila.log e em pipeline.log do projeto.
     steps:
-      - name: Rodar pipeline
-        working-directory: G:\Meu Drive\Claude\Mauro\indicador-ansell
-        run: python pipeline_atualizar.py
+      - name: Rodar pipeline (pela fila)
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File "C:\PortoExRotina\rodar_pipeline.ps1" -Nome Ansell -Cmd "C:\PortoExRotina\rodar_ansell.cmd" -Requer "G:\Meu Drive\Claude\Mauro\indicador-ansell\pipeline_atualizar.py" -Manual
         shell: cmd
