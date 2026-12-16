@@ -1070,6 +1070,13 @@
         "data": "18/11/2026 16:55"
       }
     ],
+    "310953": [
+      {
+        "autor": "PortoEx",
+        "texto": "Tentativa de coleta efetuada, porem o cliente informa que o material não foi localizado na unidade, aguardando retorno para seguir com a nova programação.",
+        "data": "16/12/2026 14:18"
+      }
+    ],
     "313249": [
       {
         "autor": "PortoEx",
@@ -1194,6 +1201,20 @@
         "autor": "PortoEx",
         "texto": "Devolução autorizada pela Ansell dia 15/12, previsão de devolução na Wilson Sons para o dia 17/12.",
         "data": "15/12/2026 13:42"
+      }
+    ],
+    "316272": [
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell dia 16/12, previsão de devolução na Wilson Sons para o dia 17/12.",
+        "data": "16/12/2026 14:16"
+      }
+    ],
+    "316273": [
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução autorizada pela Ansell dia 16/12, previsão de devolução na Wilson Sons para o dia 17/12.",
+        "data": "16/12/2026 14:17"
       }
     ],
     "316281": [
