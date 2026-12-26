@@ -1104,7 +1104,7 @@
     "313483": [
       {
         "autor": "PortoEx",
-        "texto": "Devolução autorizada pela Ansell, com previsão de entrega na Wilson Sons até o dia 21/12.",
+        "texto": "Devolução autorizada pela Ansell, com previsão de entrega na Wilson Sons até o dia 28/12.",
         "data": "08/12/2026 17:27"
       }
     ],
@@ -1130,14 +1130,14 @@
     "313751": [
       {
         "autor": "PortoEx",
-        "texto": "Devolução autorizada pela Ansell, com previsão de entrega na Wilson Sons até o dia 23/12.",
+        "texto": "Devolução autorizada pela Ansell, com previsão de entrega na Wilson Sons até o dia 28/12.",
         "data": "08/12/2026 17:31"
       }
     ],
     "313753": [
       {
         "autor": "PortoEx",
-        "texto": "Devolução autorizada pela Ansell, com previsão de entrega na Wilson Sons até o dia 23/12.",
+        "texto": "Devolução autorizada pela Ansell, com previsão de entrega na Wilson Sons até o dia 28/12.",
         "data": "08/12/2026 17:31"
       }
     ],
@@ -1279,6 +1279,20 @@
         "autor": "PortoEx",
         "texto": "Pendente de liberação fiscal pelo cliente. Cobrado retorno em 14/12 referente a liberação da NF e a data de agendamento para entrega.",
         "data": "14/12/2026 16:59"
+      }
+    ],
+    "318021": [
+      {
+        "autor": "PortoEx",
+        "texto": "Devolução à WS programada para 29/12.",
+        "data": "24/12/2026 09:49"
+      }
+    ],
+    "319083": [
+      {
+        "autor": "PortoEx",
+        "texto": "Aguardando orientações da Ansell até 05/01. Sem retorno, devolver à WS.",
+        "data": "24/12/2026 09:49"
       }
     ]
   },
